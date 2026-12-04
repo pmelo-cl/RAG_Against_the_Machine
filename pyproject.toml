@@ -1,0 +1,40 @@
+[project]
+name = "rag-against-the-machine"
+version = "0.1.0"
+description = "Retrieval-Augmented Generation over the vLLM repository"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fire>=0.6.0",
+    "numpy>=1.26",
+    "pydantic>=2.5",
+    "torch>=2.2",
+    "tqdm>=4.66",
+    "transformers>=4.51",
+]
+
+[dependency-groups]
+dev = [
+    "flake8>=7.0",
+    "mypy>=1.8",
+    "pytest>=8.0",
+    "types-tqdm>=4.66",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+exclude = ["^data/", "^datasets_public/", "^\\.venv/", "^build/"]
+python_version = "3.10"
+show_error_codes = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["fire", "fire.*", "torch", "torch.*", "transformers", "transformers.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
